@@ -1,0 +1,67 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+    function isSiteAdmin() {
+      return isAuthenticated() && (
+        request.auth.token.email.matches("(?i)kennywemson1@gmail.com") ||
+        request.auth.token.email.matches("(?i)admin@yalogspaints.com")
+      );
+    }
+
+    match /sites/{siteId} {
+      // Public read for content collections; admin write
+      match /{collection}/{docId} {
+        allow read: if true;
+        allow write: if isSiteAdmin();
+      }
+
+      // Private submissions: public create, admin read/update/delete
+      match /appointments/{appointmentId} {
+        allow read: if isSiteAdmin();
+        allow create: if true;
+        allow update, delete: if isSiteAdmin();
+      }
+      match /orders/{orderId} {
+        allow read: if isSiteAdmin();
+        allow create: if true;
+        allow update, delete: if isSiteAdmin();
+      }
+      match /messages/{messageId} {
+        allow read: if isSiteAdmin();
+        allow create: if true;
+        allow update, delete: if isSiteAdmin();
+      }
+
+      // Comments & Replies across any collection
+      match /{collection}/{docId}/comments/{commentId} {
+        allow read: if resource.data.status == "approved" || isSiteAdmin();
+        allow create: if isAuthenticated();
+        allow update: if isSiteAdmin();
+        allow delete: if isAuthenticated() && (request.auth.uid == resource.data.userId || isSiteAdmin());
+
+        match /replies/{replyId} {
+          allow read: if resource.data.status == "approved" || isSiteAdmin();
+          allow create: if isAuthenticated();
+          allow update: if isSiteAdmin();
+          allow delete: if isAuthenticated() && (request.auth.uid == resource.data.userId || isSiteAdmin());
+        }
+      }
+    }
+
+    match /users/{userId} {
+      allow read: if isOwner(userId) || isSiteAdmin();
+      allow create: if isAuthenticated() && isOwner(userId);
+      allow update: if isSiteAdmin() || isOwner(userId);
+    }
+
+    match /{path=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #fafaf9;
+    color: #292524;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+.prose-editorial {
+  color: #44403c;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+
+.prose-editorial h1,
+.prose-editorial h2,
+.prose-editorial h3,
+.prose-editorial h4 {
+  color: #1c1917;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-top: 2rem;
+  margin-bottom: 0.875rem;
+  line-height: 1.25;
+}
+
+.prose-editorial h2 {
+  font-size: 1.65rem;
+}
+
+.prose-editorial h3 {
+  font-size: 1.3rem;
+}
+
+.prose-editorial p {
+  margin-bottom: 1.25rem;
+}
+
+.prose-editorial ul,
+.prose-editorial ol {
+  margin-bottom: 1.25rem;
+  padding-left: 1.5rem;
+}
+
+.prose-editorial ul {
+  list-style-type: disc;
+}
+
+.prose-editorial ol {
+  list-style-type: decimal;
+}
+
+.prose-editorial li {
+  margin-bottom: 0.45rem;
+}
+
+.prose-editorial a {
+  color: #65a30d;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.prose-editorial a:hover {
+  color: #4d7c0f;
+}
+
+.prose-editorial blockquote {
+  border-left: 4px solid #84cc16;
+  padding: 0.75rem 1.25rem;
+  margin: 1.5rem 0;
+  background-color: #f7fee7;
+  border-radius: 0 1rem 1rem 0;
+  color: #3f6212;
+  font-style: italic;
+}
+
+.prose-editorial img {
+  border-radius: 1.5rem;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+  margin: 1.75rem 0;
+  max-width: 100%;
+  height: auto;
+}
+
+.prose-editorial table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.9375rem;
+}
+
+.prose-editorial th,
+.prose-editorial td {
+  border: 1px solid #e7e5e4;
+  padding: 0.65rem 0.9rem;
+  text-align: left;
+}
+
+.prose-editorial th {
+  background-color: #f5f5f4;
+  font-weight: 700;
+  color: #1c1917;
+}
+
+.prose-editorial code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  background-color: #f5f5f4;
+  padding: 0.15rem 0.4rem;
+  border-radius: 0.375rem;
+}

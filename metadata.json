@@ -1,0 +1,6 @@
+{
+  "name": "Yalogs Paints",
+  "description": "Yalogs Paints — Architectural paints, decorative coatings, colour consultation, and full CMS admin portal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
