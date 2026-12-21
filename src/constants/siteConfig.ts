@@ -20,14 +20,30 @@ export const BRAND_TAGLINE = "COLOUR YOUR WORLD. DEFINE YOUR SPACE.";
 export const BRAND_ESTABLISHED = "Est. 1998 | Over 25 Years of Colour Excellence";
 
 export const CONTACT_INFO = {
-  whatsappNumber: "2348072863133",
-  whatsappDisplay: "+234 807 286 3133",
-  whatsappUrl: "https://wa.me/2348072863133",
-  phone1: "+234 807 286 3133",
-  phone2: "",
-  email: "kennywemson1@gmail.com",
-  headOffice: "13 Ijemo Agbadu Road, Ago-Oko, Abeokuta, Ogun State, Nigeria",
-  branchOffice: "",
+  whatsappNumber: "2348033213645",
+  whatsappDisplay: "08033213645",
+  whatsappUrl: "https://wa.me/2348033213645",
+  phone1: "08033213645",
+  phone2: "08072663133",
+  email: "yalogspaintsnigltd@gmail.com",
+  headOfficeTitle: "Head Office",
+  headOffice: "13, Ijemo Agbadu Road, Ago-Oko, Abeokuta, Ogun State, Nigeria.",
+  headOfficeLines: [
+    "13, Ijemo Agbadu Road,",
+    "Ago-Oko, Abeokuta,",
+    "Ogun State, Nigeria.",
+  ],
+  headOfficePhones: ["08033213645", "08072663133", "08027251610"],
+  branchOfficeTitle: "Ibadan Depot",
+  branchOffice:
+    "No. 69, Iwo Road, Opposite Omituntun House, Best Way Bus Stop, Ibadan, Oyo State.",
+  branchOfficeLines: [
+    "No. 69, Iwo Road,",
+    "Opposite Omituntun House,",
+    "Best Way Bus Stop,",
+    "Ibadan, Oyo State.",
+  ],
+  branchOfficePhones: ["08066422522", "08034096472"],
   hoursWeekday: "Mon–Fri: 8:30am – 5:30pm",
   hoursSaturday: "Sat: 9:30am – 3:00pm",
 };
@@ -35,8 +51,12 @@ export const CONTACT_INFO = {
 export const DEFAULT_LOGO_IMAGE = "/src/assets/images/yalogs_logo_crest_1795455476291.jpg";
 export const DEFAULT_HERO_IMAGE = "/src/assets/images/yalogs_hero_interior_1795455476990.jpg";
 export const DEFAULT_CEO_IMAGE = "/src/assets/images/yalogs_founder_yemisi_1795606033182.jpg";
-export const DEFAULT_PRODUCT_IMAGE = "/src/assets/images/yalogs_paint_bucket_1795455477481.jpg";
+export const DEFAULT_PRODUCT_IMAGE = "/src/assets/images/yalogs_bucket_rebrand_1797840936870.jpg";
 export const DEFAULT_BANNER_IMAGE = "/src/assets/images/yalogs_local_artisan_banner_1795613021332.jpg";
-export const DEFAULT_EMULSION_IMAGE = "/src/assets/images/yalogs_emulsion_collection_1795606034521.jpg";
-export const DEFAULT_GLOSS_IMAGE = "/src/assets/images/yalogs_gloss_collection_1795606036069.jpg";
+export const DEFAULT_EMULSION_IMAGE = "/src/assets/images/yalogs_emulsion_rebrand_1797840938176.jpg";
+export const DEFAULT_GLOSS_IMAGE = "/src/assets/images/yalogs_gloss_rebrand_1797840938623.jpg";
 export const DEFAULT_EXTERIOR_IMAGE = "/src/assets/images/yalogs_exterior_collection_1795606034835.jpg";
+export const DEFAULT_INDUSTRIAL_IMAGE = "/src/assets/images/yalogs_industrial_coatings_1797838700961.jpg";
+export const DEFAULT_WOOD_IMAGE = "/src/assets/images/yalogs_wood_finishes_1797838702751.jpg";
+export const DEFAULT_ACCESSORIES_IMAGE = "/src/assets/images/yalogs_accessories_thinners_1797838701783.jpg";
+export const DEFAULT_BUILDING_MATERIALS_IMAGE = "/src/assets/images/yalogs_building_materials_1797838701268.jpg";

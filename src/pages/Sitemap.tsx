@@ -7,7 +7,8 @@ const publicRoutes = [
   { path: '/', title: 'Home', desc: 'Main showcase, services overview, and reviews' },
   { path: '/about', title: 'About Us', desc: 'Brand legacy, founder bio, quick facts & projects' },
   { path: '/services', title: 'Our Services', desc: 'Coatings services and consultation booking modal' },
-  { path: '/products', title: 'Products Catalog', desc: 'Searchable paint finishes with variations & WhatsApp ordering' },
+  { path: '/paint-collection', title: 'Paint Collection', desc: 'Editorial overview of all 6 paint and coating categories' },
+  { path: '/products', title: 'Products Catalog', desc: 'Searchable paint products with ordering & Colour Studio' },
   { path: '/testimonials', title: 'Testimonials', desc: 'Verified client and architect reviews' },
   { path: '/contact', title: 'Contact & Locations', desc: 'Enquiry form, phone number & showroom address' },
 ];

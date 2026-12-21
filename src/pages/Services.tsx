@@ -228,7 +228,8 @@ export default function Services() {
           </h2>
           <p className="text-stone-600 max-w-2xl mx-auto">
             Speak directly with our coatings engineers on WhatsApp or visit our
-            showroom at {CONTACT_INFO.headOffice} for wet sample boards.
+            Abeokuta Head Office or Ibadan Depot for wet sample boards and bulk
+            quotes.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <a

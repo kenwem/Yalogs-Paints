@@ -25,6 +25,12 @@ const navLinks = [
     secondary: '#84B8B0',
   },
   {
+    label: 'Paint Collection',
+    to: '/paint-collection',
+    primary: '#783B63',
+    secondary: '#BA88A8',
+  },
+  {
     label: 'Products',
     to: '/products',
     primary: '#B67B14',

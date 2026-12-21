@@ -14,6 +14,7 @@ import Pagination from '../../components/Pagination';
 import ImageUpload from '../../components/admin/ImageUpload';
 import {
   DEFAULT_PRODUCTS,
+  PRODUCT_CATEGORIES,
   type ProductItem,
   type ProductVariation,
 } from '../../data/defaultData';
@@ -38,6 +39,7 @@ export default function AdminProducts() {
   const [form, setForm] = useState({
     position: 0,
     name: '',
+    category: PRODUCT_CATEGORIES[0] as string,
     shortDescription: '',
     price: '',
     salePrice: '',
@@ -98,6 +100,7 @@ export default function AdminProducts() {
     setForm({
       position: products.length + 1,
       name: '',
+      category: PRODUCT_CATEGORIES[0],
       shortDescription: '',
       price: '',
       salePrice: '',
@@ -114,6 +117,7 @@ export default function AdminProducts() {
     setForm({
       position: p.position || 0,
       name: p.name || '',
+      category: p.category || PRODUCT_CATEGORIES[0],
       shortDescription: p.shortDescription || '',
       price: p.price || '',
       salePrice: p.salePrice || '',
@@ -178,6 +182,7 @@ export default function AdminProducts() {
     const payload = {
       position: Number(form.position) || 0,
       name: form.name.trim(),
+      category: form.category.trim(),
       shortDescription: form.shortDescription.trim(),
       price: form.price.trim() ? formatNairaInput(form.price) : '',
       salePrice: form.salePrice.trim() ? formatNairaInput(form.salePrice) : '',
@@ -290,6 +295,11 @@ export default function AdminProducts() {
                   </td>
                   <td className="px-4 py-3 max-w-xs">
                     <p className="font-bold text-stone-900">{p.name}</p>
+                    {p.category && (
+                      <p className="text-[11px] font-semibold text-lime-700">
+                        {p.category}
+                      </p>
+                    )}
                     <p className="text-xs text-stone-500 truncate">
                       {p.shortDescription}
                     </p>
@@ -418,6 +428,25 @@ export default function AdminProducts() {
                     className="w-full rounded-xl border border-stone-200 px-3 py-2 text-sm"
                   />
                 </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-stone-600 uppercase mb-1">
+                  Category
+                </label>
+                <select
+                  value={form.category}
+                  onChange={(e) =>
+                    setForm({ ...form, category: e.target.value })
+                  }
+                  className="w-full rounded-xl border border-stone-200 px-3 py-2 text-sm bg-white"
+                >
+                  {PRODUCT_CATEGORIES.map((cat) => (
+                    <option key={cat} value={cat}>
+                      {cat}
+                    </option>
+                  ))}
+                </select>
               </div>
 
               <div>

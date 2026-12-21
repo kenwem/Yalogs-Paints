@@ -3,48 +3,76 @@ import { Helmet } from 'react-helmet-async';
 import {
   ArrowRight,
   Award,
+  Building2,
+  Droplets,
+  Factory,
   Heart,
+  Layers,
   Leaf,
   Palette,
   Quote,
   ShieldCheck,
-  Sparkles,
   Star,
+  Trees,
 } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useSiteSettings } from '../hooks/useSiteSettings';
 import {
   BRAND_ESTABLISHED,
+  DEFAULT_ACCESSORIES_IMAGE,
   DEFAULT_BANNER_IMAGE,
+  DEFAULT_BUILDING_MATERIALS_IMAGE,
   DEFAULT_EMULSION_IMAGE,
   DEFAULT_EXTERIOR_IMAGE,
-  DEFAULT_GLOSS_IMAGE,
+  DEFAULT_INDUSTRIAL_IMAGE,
+  DEFAULT_WOOD_IMAGE,
   FOUNDER_NAME,
 } from '../constants/siteConfig';
 import { DEFAULT_TESTIMONIALS } from '../data/defaultData';
 import BeforeAfterRoom from '../components/BeforeAfterRoom';
 
-const featuredServices = [
+const featuredCollections = [
   {
-    title: 'Architectural Colour Consultation',
+    title: 'Decorative and Architectural Paints',
     description:
-      'Tailored interior and facade colour schemes balanced for natural daylight, room proportions, and washability.',
+      'Emulsion, Matt, Silk, Satin, Gloss, Textured Paint, and P.O.P. Emulsion for walls, ceilings, and interior or exterior surfaces.',
     image: DEFAULT_EMULSION_IMAGE,
     icon: Palette,
   },
   {
-    title: 'Exterior Weather-Shield Coating',
+    title: 'Industrial and Protective Coatings',
     description:
-      'UV-locked elastomeric masonry coatings engineered to resist tropical rain, coastal humidity, and algae streaks.',
-    image: DEFAULT_EXTERIOR_IMAGE,
-    icon: ShieldCheck,
+      'Epoxy, Anti-Rust, Polyurethane, Floor Coatings, and Road Marking Paints engineered against corrosion, chemicals, and abrasion.',
+    image: DEFAULT_INDUSTRIAL_IMAGE,
+    icon: Factory,
   },
   {
-    title: 'Decorative Gloss & Textured Finishes',
+    title: 'Wood Finishes and Coatings',
     description:
-      'Mirror-shine alkyd enamels, artisan lime plasters, and fine quartz textures applied by trained Yalogs specialists.',
-    image: DEFAULT_GLOSS_IMAGE,
-    icon: Sparkles,
+      'Protective Wood Finishes and Varnish designed to preserve, seal, and enrich the natural grain of wooden surfaces.',
+    image: DEFAULT_WOOD_IMAGE,
+    icon: Trees,
+  },
+  {
+    title: 'Specialised Coatings and Finishes',
+    description:
+      'Flexcote, Trowel Finish, and Textured Finish crafted for specific architectural surface treatments and applications.',
+    image: DEFAULT_EXTERIOR_IMAGE,
+    icon: Layers,
+  },
+  {
+    title: 'Paint Accessories and Thinners',
+    description:
+      'Quality Paint Thinner and essential preparation products for thinning, degreasing, and smooth application.',
+    image: DEFAULT_ACCESSORIES_IMAGE,
+    icon: Droplets,
+  },
+  {
+    title: 'Building Materials',
+    description:
+      'Various Building Materials supplied directly for residential builds, renovations, and contractor projects.',
+    image: DEFAULT_BUILDING_MATERIALS_IMAGE,
+    icon: Building2,
   },
 ];
 
@@ -268,8 +296,8 @@ export default function Home() {
                 Crafted Finishes for Every Surface
               </h2>
               <p className="text-stone-300 text-sm sm:text-base">
-                From velvety matte interior emulsions to high-gloss architectural
-                enamels and weather-shield exterior coats.
+                From decorative and architectural paints to industrial coatings,
+                wood finishes, specialised textures, thinners, and building materials.
               </p>
             </div>
             <Link
@@ -281,15 +309,15 @@ export default function Home() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {featuredServices.map((item) => {
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {featuredCollections.map((item) => {
               const IconComp = item.icon;
               return (
                 <div
                   key={item.title}
                   className="bg-stone-900/65 border border-white/10 rounded-3xl overflow-hidden hover:border-lime-400/40 transition-all flex flex-col"
                 >
-                  <div className="relative h-60 overflow-hidden">
+                  <div className="relative h-56 overflow-hidden">
                     <img
                       src={item.image}
                       alt={item.title}
@@ -311,10 +339,10 @@ export default function Home() {
                       </p>
                     </div>
                     <Link
-                      to="/services"
+                      to={`/products?category=${encodeURIComponent(item.title)}#paint-catalog`}
                       className="inline-flex items-center gap-1.5 text-lime-400 hover:text-lime-300 font-bold text-sm pt-2"
                     >
-                      Learn more
+                      Explore Collection
                       <ArrowRight className="w-4 h-4" />
                     </Link>
                   </div>

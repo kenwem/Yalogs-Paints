@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowRight, Mail, MapPin } from 'lucide-react';
 import { useSiteSettings } from '../hooks/useSiteSettings';
 import { CONTACT_INFO } from '../constants/siteConfig';
 import BrandWordmark from './BrandWordmark';
@@ -8,7 +8,8 @@ const quickLinks = [
   { label: 'Home', to: '/' },
   { label: 'About Us', to: '/about' },
   { label: 'Our Services', to: '/services' },
-  { label: 'Paint Products', to: '/products' },
+  { label: 'Paint Collection', to: '/paint-collection' },
+  { label: 'Products', to: '/products' },
   { label: 'Testimonials', to: '/testimonials' },
   { label: 'Contact', to: '/contact' },
 ];
@@ -130,25 +131,42 @@ export default function Footer() {
             <ul className="space-y-4 text-sm text-stone-400">
               <li className="flex items-start gap-3">
                 <MapPin className="w-4 h-4 text-lime-500 mt-1 shrink-0" />
-                <span>{CONTACT_INFO.headOffice}</span>
+                <div className="space-y-1">
+                  <p className="text-white font-semibold text-xs uppercase tracking-wider">
+                    {CONTACT_INFO.headOfficeTitle}
+                  </p>
+                  <p className="leading-snug">{CONTACT_INFO.headOffice}</p>
+                  <div className="flex flex-wrap gap-x-3 gap-y-0.5 pt-0.5 tabular-nums">
+                    {CONTACT_INFO.headOfficePhones.map((num) => (
+                      <a
+                        key={num}
+                        href={`tel:${num.replace(/\s+/g, '')}`}
+                        className="hover:text-white transition-colors"
+                      >
+                        {num}
+                      </a>
+                    ))}
+                  </div>
+                </div>
               </li>
               <li className="flex items-start gap-3">
-                <Phone className="w-4 h-4 text-lime-500 mt-1 shrink-0" />
-                <div>
-                  <a
-                    href={`tel:${CONTACT_INFO.phone1.replace(/\s+/g, '')}`}
-                    className="hover:text-white transition-colors block tabular-nums"
-                  >
-                    {CONTACT_INFO.phone1}
-                  </a>
-                  {CONTACT_INFO.phone2 && (
-                    <a
-                      href={`tel:${CONTACT_INFO.phone2.replace(/\s+/g, '')}`}
-                      className="hover:text-white transition-colors block tabular-nums"
-                    >
-                      {CONTACT_INFO.phone2}
-                    </a>
-                  )}
+                <MapPin className="w-4 h-4 text-lime-500 mt-1 shrink-0" />
+                <div className="space-y-1">
+                  <p className="text-white font-semibold text-xs uppercase tracking-wider">
+                    {CONTACT_INFO.branchOfficeTitle}
+                  </p>
+                  <p className="leading-snug">{CONTACT_INFO.branchOffice}</p>
+                  <div className="flex flex-wrap gap-x-3 gap-y-0.5 pt-0.5 tabular-nums">
+                    {CONTACT_INFO.branchOfficePhones.map((num) => (
+                      <a
+                        key={num}
+                        href={`tel:${num.replace(/\s+/g, '')}`}
+                        className="hover:text-white transition-colors"
+                      >
+                        {num}
+                      </a>
+                    ))}
+                  </div>
                 </div>
               </li>
               <li className="flex items-start gap-3">

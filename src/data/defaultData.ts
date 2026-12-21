@@ -1,8 +1,24 @@
 import {
+  DEFAULT_ACCESSORIES_IMAGE,
   DEFAULT_BANNER_IMAGE,
+  DEFAULT_BUILDING_MATERIALS_IMAGE,
+  DEFAULT_EMULSION_IMAGE,
+  DEFAULT_EXTERIOR_IMAGE,
+  DEFAULT_GLOSS_IMAGE,
   DEFAULT_HERO_IMAGE,
+  DEFAULT_INDUSTRIAL_IMAGE,
   DEFAULT_PRODUCT_IMAGE,
+  DEFAULT_WOOD_IMAGE,
 } from '../constants/siteConfig';
+
+export const PRODUCT_CATEGORIES = [
+  'Decorative and Architectural Paints',
+  'Industrial and Protective Coatings',
+  'Wood Finishes and Coatings',
+  'Specialised Coatings and Finishes',
+  'Paint Accessories and Thinners',
+  'Building Materials',
+] as const;
 
 export interface ProductVariation {
   name: string;
@@ -134,89 +150,251 @@ export const DEFAULT_SERVICES: ServiceItem[] = [
 ];
 
 export const DEFAULT_PRODUCTS: ProductItem[] = [
+  // 1. Decorative and Architectural Paints
   {
-    id: 'prod-seed-1',
-    name: 'Yalogs Velvet Silk Emulsion',
-    category: 'Emulsion Paints',
-    price: '₦48,500',
-    salePrice: '₦44,000',
-    stock: 64,
-    imageUrl: DEFAULT_PRODUCT_IMAGE,
-    shortDescription:
-      'Ultra-washable interior silk finish with low-VOC formula, rich pigment saturation, and gentle satin reflection for living spaces.',
-    position: 1,
-    variations: [
-      { name: '4 Litres', price: '₦14,500' },
-      { name: '20 Litres', price: '₦48,500', salePrice: '₦44,000' },
-    ],
-  },
-  {
-    id: 'prod-seed-2',
-    name: 'Yalogs WeatherShield Exterior Satin',
-    category: 'Exterior & Texcote',
-    price: '₦56,000',
-    stock: 42,
-    imageUrl: DEFAULT_PRODUCT_IMAGE,
-    shortDescription:
-      'All-climate acrylic exterior coating formulated to resist tropical UV fade, algae growth, and monsoon driving rain.',
-    position: 2,
-    variations: [
-      { name: '4 Litres', price: '₦16,800' },
-      { name: '20 Litres', price: '₦56,000' },
-    ],
-  },
-  {
-    id: 'prod-seed-3',
-    name: 'Yalogs Pure Matte Luxury Emulsion',
-    category: 'Emulsion Paints',
+    id: 'prod-dec-1',
+    name: 'Emulsion Paint',
+    category: 'Decorative and Architectural Paints',
     price: '₦39,000',
-    stock: 88,
-    imageUrl: DEFAULT_PRODUCT_IMAGE,
+    stock: 90,
+    imageUrl: DEFAULT_EMULSION_IMAGE,
     shortDescription:
-      'Dead-flat chalky matte finish that conceals minor plaster imperfections while delivering effortless roller coverage.',
-    position: 3,
+      'Smooth, breathable water-based paint ideal for interior and exterior walls and ceilings with dependable opacity and easy application.',
+    position: 1,
     variations: [
       { name: '4 Litres', price: '₦12,000' },
       { name: '20 Litres', price: '₦39,000' },
     ],
   },
   {
-    id: 'prod-seed-4',
-    name: 'Yalogs Texcote Quartz Guard',
-    category: 'Exterior & Texcote',
-    price: '₦42,500',
-    salePrice: '₦38,900',
-    stock: 35,
+    id: 'prod-dec-2',
+    name: 'Matt Paint',
+    category: 'Decorative and Architectural Paints',
+    price: '₦40,500',
+    stock: 80,
+    imageUrl: DEFAULT_EMULSION_IMAGE,
+    shortDescription:
+      'Low-glare matte finish that softens light reflections and conceals minor plaster imperfections across living rooms, bedrooms, and ceilings.',
+    position: 2,
+    variations: [
+      { name: '4 Litres', price: '₦12,500' },
+      { name: '20 Litres', price: '₦40,500' },
+    ],
+  },
+  {
+    id: 'prod-dec-3',
+    name: 'Silk Paint',
+    category: 'Decorative and Architectural Paints',
+    price: '₦48,500',
+    salePrice: '₦44,000',
+    stock: 64,
     imageUrl: DEFAULT_PRODUCT_IMAGE,
     shortDescription:
-      'High-build fine marble-grit textured coating for exterior facades, boundary walls, and high-traffic stairwells.',
+      'Washable interior silk finish with rich pigment saturation, stain resistance, and a gentle sheen built for high-traffic spaces.',
+    position: 3,
+    variations: [
+      { name: '4 Litres', price: '₦14,500' },
+      { name: '20 Litres', price: '₦48,500', salePrice: '₦44,000' },
+    ],
+  },
+  {
+    id: 'prod-dec-4',
+    name: 'Satin Paint',
+    category: 'Decorative and Architectural Paints',
+    price: '₦52,000',
+    stock: 56,
+    imageUrl: DEFAULT_EXTERIOR_IMAGE,
+    shortDescription:
+      'Durable satin sheen coating formulated for interior and exterior surfaces requiring strong moisture resistance and easy cleaning.',
     position: 4,
+    variations: [
+      { name: '4 Litres', price: '₦15,500' },
+      { name: '20 Litres', price: '₦52,000' },
+    ],
   },
   {
-    id: 'prod-seed-5',
-    name: 'Yalogs Alkali-Resistant Wall Primer',
-    category: 'Primers & Sealers',
-    price: '₦31,000',
-    stock: 50,
-    imageUrl: DEFAULT_PRODUCT_IMAGE,
-    shortDescription:
-      'Deep-penetrating masonry sealer that neutralizes fresh cement alkalinity and anchors topcoats for maximum lifespan.',
-    position: 5,
-  },
-  {
-    id: 'prod-seed-6',
-    name: 'Yalogs Gloss Enamel Wood & Metal',
-    category: 'Gloss Paints',
+    id: 'prod-dec-5',
+    name: 'Gloss Paint',
+    category: 'Decorative and Architectural Paints',
     price: '₦18,500',
     stock: 72,
-    imageUrl: DEFAULT_PRODUCT_IMAGE,
+    imageUrl: DEFAULT_GLOSS_IMAGE,
     shortDescription:
-      'Mirror-shine alkyd enamel engineered for wrought-iron gates, timber doors, balustrades, and trims.',
-    position: 6,
+      'High-gloss enamel finish delivering brilliant reflection, hard-wearing protection, and smooth levelling on doors, frames, and trims.',
+    position: 5,
     variations: [
       { name: '1 Litre', price: '₦5,400' },
       { name: '4 Litres', price: '₦18,500' },
     ],
+  },
+  {
+    id: 'prod-dec-6',
+    name: 'Textured Paint',
+    category: 'Decorative and Architectural Paints',
+    price: '₦42,500',
+    salePrice: '₦38,900',
+    stock: 40,
+    imageUrl: DEFAULT_EXTERIOR_IMAGE,
+    shortDescription:
+      'High-build decorative textured paint for interior accent walls and weather-exposed exterior facades.',
+    position: 6,
+  },
+  {
+    id: 'prod-dec-7',
+    name: 'P.O.P. Emulsion',
+    category: 'Decorative and Architectural Paints',
+    price: '₦36,000',
+    stock: 75,
+    imageUrl: DEFAULT_EMULSION_IMAGE,
+    shortDescription:
+      'Specially formulated bright, non-yellowing emulsion designed to bond cleanly to Plaster of Paris ceilings and cornices.',
+    position: 7,
+    variations: [
+      { name: '4 Litres', price: '₦11,000' },
+      { name: '20 Litres', price: '₦36,000' },
+    ],
+  },
+
+  // 2. Industrial and Protective Coatings
+  {
+    id: 'prod-ind-1',
+    name: 'Epoxy Paints',
+    category: 'Industrial and Protective Coatings',
+    price: 'Request Quote',
+    stock: 30,
+    imageUrl: DEFAULT_INDUSTRIAL_IMAGE,
+    shortDescription:
+      'Heavy-duty epoxy coating engineered for superior resistance against chemicals, moisture, heavy abrasion, and industrial wear.',
+    position: 8,
+  },
+  {
+    id: 'prod-ind-2',
+    name: 'Anti-Rust Paints',
+    category: 'Industrial and Protective Coatings',
+    price: 'Request Quote',
+    stock: 45,
+    imageUrl: DEFAULT_INDUSTRIAL_IMAGE,
+    shortDescription:
+      'Corrosion-inhibiting protective metal coating designed to shield structural steel, gates, railings, and machinery from rust.',
+    position: 9,
+  },
+  {
+    id: 'prod-ind-3',
+    name: 'Polyurethane Paints',
+    category: 'Industrial and Protective Coatings',
+    price: 'Request Quote',
+    stock: 28,
+    imageUrl: DEFAULT_INDUSTRIAL_IMAGE,
+    shortDescription:
+      'High-performance polyurethane topcoat offering excellent UV stability, gloss retention, and environmental resistance.',
+    position: 10,
+  },
+  {
+    id: 'prod-ind-4',
+    name: 'Floor Coatings',
+    category: 'Industrial and Protective Coatings',
+    price: 'Request Quote',
+    stock: 32,
+    imageUrl: DEFAULT_INDUSTRIAL_IMAGE,
+    shortDescription:
+      'Hard-wearing protective coatings for warehouse, factory, garage, showroom, and commercial concrete floors.',
+    position: 11,
+  },
+  {
+    id: 'prod-ind-5',
+    name: 'Road Marking Paints',
+    category: 'Industrial and Protective Coatings',
+    price: 'Request Quote',
+    stock: 38,
+    imageUrl: DEFAULT_INDUSTRIAL_IMAGE,
+    shortDescription:
+      'Fast-drying, high-visibility traffic coating built to withstand vehicle tyres, weather exposure, and heavy outdoor abrasion.',
+    position: 12,
+  },
+
+  // 3. Wood Finishes and Coatings
+  {
+    id: 'prod-wood-1',
+    name: 'Wood Finishes',
+    category: 'Wood Finishes and Coatings',
+    price: 'Request Quote',
+    stock: 50,
+    imageUrl: DEFAULT_WOOD_IMAGE,
+    shortDescription:
+      'Penetrating protective coatings formulated to preserve, nourish, and highlight the natural grain of interior and exterior timber.',
+    position: 13,
+  },
+  {
+    id: 'prod-wood-2',
+    name: 'Varnish',
+    category: 'Wood Finishes and Coatings',
+    price: 'Request Quote',
+    stock: 55,
+    imageUrl: DEFAULT_WOOD_IMAGE,
+    shortDescription:
+      'Clear durable wood varnish shielding doors, panelling, and furniture against scratches, humidity, and everyday wear.',
+    position: 14,
+  },
+
+  // 4. Specialised Coatings and Finishes
+  {
+    id: 'prod-spec-1',
+    name: 'Flexcote',
+    category: 'Specialised Coatings and Finishes',
+    price: 'Request Quote',
+    stock: 35,
+    imageUrl: DEFAULT_EXTERIOR_IMAGE,
+    shortDescription:
+      'Flexible architectural coating engineered to bridge hairline masonry cracks and protect exterior walls against rain and thermal stress.',
+    position: 15,
+  },
+  {
+    id: 'prod-spec-2',
+    name: 'Trowel Finish',
+    category: 'Specialised Coatings and Finishes',
+    price: 'Request Quote',
+    stock: 40,
+    imageUrl: DEFAULT_BANNER_IMAGE,
+    shortDescription:
+      'Artisan trowel-applied decorative wall coating delivering tactile depth and architectural character on interiors and facades.',
+    position: 16,
+  },
+  {
+    id: 'prod-spec-3',
+    name: 'Textured Finish',
+    category: 'Specialised Coatings and Finishes',
+    price: 'Request Quote',
+    stock: 42,
+    imageUrl: DEFAULT_EXTERIOR_IMAGE,
+    shortDescription:
+      'Specialised surface texture treatment designed for durable, weather-resilient decorative cladding and feature walls.',
+    position: 17,
+  },
+
+  // 5. Paint Accessories and Thinners
+  {
+    id: 'prod-acc-1',
+    name: 'Paint Thinner',
+    category: 'Paint Accessories and Thinners',
+    price: 'Request Quote',
+    stock: 100,
+    imageUrl: DEFAULT_ACCESSORIES_IMAGE,
+    shortDescription:
+      'Quality solvent thinner formulated for smooth paint dilution, proper viscosity control, surface degreasing, and brush cleaning.',
+    position: 18,
+  },
+
+  // 6. Building Materials
+  {
+    id: 'prod-bm-1',
+    name: 'Various Building Materials',
+    category: 'Building Materials',
+    price: 'Request Quote',
+    stock: 60,
+    imageUrl: DEFAULT_BUILDING_MATERIALS_IMAGE,
+    shortDescription:
+      'Dependable selection of finishing and construction materials available for direct pickup or bulk contractor supply at our Abeokuta and Ibadan depots.',
+    position: 19,
   },
 ];
 

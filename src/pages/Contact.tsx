@@ -91,21 +91,35 @@ export default function Contact() {
                 <Phone className="w-5 h-5" />
               </div>
               <h2 className="font-bold text-stone-900">Phone</h2>
-              <div className="text-sm text-stone-600 space-y-1 tabular-nums">
-                <a
-                  href={`tel:${CONTACT_INFO.phone1.replace(/\s+/g, '')}`}
-                  className="hover:text-lime-700 font-medium block"
-                >
-                  {CONTACT_INFO.phone1}
-                </a>
-                {CONTACT_INFO.phone2 && (
-                  <a
-                    href={`tel:${CONTACT_INFO.phone2.replace(/\s+/g, '')}`}
-                    className="hover:text-lime-700 font-medium block"
-                  >
-                    {CONTACT_INFO.phone2}
-                  </a>
-                )}
+              <div className="text-sm text-stone-600 space-y-2 tabular-nums">
+                <div>
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-stone-400">
+                    Head Office
+                  </p>
+                  {CONTACT_INFO.headOfficePhones.map((num) => (
+                    <a
+                      key={num}
+                      href={`tel:${num.replace(/\s+/g, '')}`}
+                      className="hover:text-lime-700 font-medium block"
+                    >
+                      {num}
+                    </a>
+                  ))}
+                </div>
+                <div>
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-stone-400">
+                    Ibadan Depot
+                  </p>
+                  {CONTACT_INFO.branchOfficePhones.map((num) => (
+                    <a
+                      key={num}
+                      href={`tel:${num.replace(/\s+/g, '')}`}
+                      className="hover:text-lime-700 font-medium block"
+                    >
+                      {num}
+                    </a>
+                  ))}
+                </div>
               </div>
             </div>
 
@@ -269,74 +283,80 @@ export default function Contact() {
                       Main Plant &amp; Showroom
                     </span>
                     <h3 className="text-xl font-bold text-stone-900">
-                      Head Office
+                      {CONTACT_INFO.headOfficeTitle}
                     </h3>
                   </div>
                 </div>
-                <p className="text-sm text-stone-600 leading-relaxed">
-                  {CONTACT_INFO.headOffice}
-                </p>
-                <p className="text-xs text-stone-500">
-                  Full computerised tinting lab, wholesale dispatch bay, and
-                  architectural colour sample library.
-                </p>
+                <address className="not-italic text-sm text-stone-600 leading-relaxed space-y-0.5">
+                  {CONTACT_INFO.headOfficeLines.map((line) => (
+                    <p key={line}>{line}</p>
+                  ))}
+                </address>
+                <div className="pt-3 border-t border-stone-100 space-y-1.5">
+                  <p className="text-xs font-bold uppercase tracking-wider text-stone-500">
+                    Telephone
+                  </p>
+                  <div className="flex flex-col gap-1 text-sm font-semibold text-stone-800 tabular-nums">
+                    {CONTACT_INFO.headOfficePhones.map((num) => (
+                      <a
+                        key={num}
+                        href={`tel:${num.replace(/\s+/g, '')}`}
+                        className="inline-flex items-center gap-2 hover:text-lime-700 transition-colors"
+                      >
+                        <Phone className="w-3.5 h-3.5 text-lime-600" />
+                        {num}
+                      </a>
+                    ))}
+                  </div>
+                </div>
               </div>
 
-              {CONTACT_INFO.branchOffice ? (
-                <div className="bg-stone-900 text-white rounded-3xl p-8 shadow-sm space-y-4">
-                  <div className="flex items-center gap-3">
-                    <div className="w-11 h-11 rounded-2xl bg-lime-500 text-stone-950 flex items-center justify-center shrink-0">
-                      <MapPin className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <span className="text-xs font-bold uppercase tracking-wider text-lime-400">
-                        Retail &amp; Express Pickup
-                      </span>
-                      <h3 className="text-xl font-bold">Branch Office</h3>
-                    </div>
+              <div className="bg-stone-900 text-white rounded-3xl p-8 shadow-sm space-y-4">
+                <div className="flex items-center gap-3">
+                  <div className="w-11 h-11 rounded-2xl bg-lime-500 text-stone-950 flex items-center justify-center shrink-0">
+                    <MapPin className="w-5 h-5" />
                   </div>
-                  <p className="text-sm text-stone-300 leading-relaxed">
-                    {CONTACT_INFO.branchOffice}
-                  </p>
-                  <p className="text-xs text-stone-400">
-                    Walk-in retail tubs, primers, rollers, brushes, and instant
-                    colour card consultations.
-                  </p>
-                </div>
-              ) : (
-                <div className="bg-stone-900 text-white rounded-3xl p-8 shadow-sm space-y-4">
-                  <div className="flex items-center gap-3">
-                    <div className="w-11 h-11 rounded-2xl bg-lime-500 text-stone-950 flex items-center justify-center shrink-0">
-                      <Phone className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <span className="text-xs font-bold uppercase tracking-wider text-lime-400">
-                        Direct Order &amp; Tinting Desk
-                      </span>
-                      <h3 className="text-xl font-bold">Walk-In &amp; Dispatch</h3>
-                    </div>
+                  <div>
+                    <span className="text-xs font-bold uppercase tracking-wider text-lime-400">
+                      Regional Depot &amp; Distribution
+                    </span>
+                    <h3 className="text-xl font-bold">
+                      {CONTACT_INFO.branchOfficeTitle}
+                    </h3>
                   </div>
-                  <p className="text-sm text-stone-300 leading-relaxed">
-                    Visit us at {CONTACT_INFO.headOffice} or call{' '}
-                    <a
-                      href={`tel:${CONTACT_INFO.phone1.replace(/\s+/g, '')}`}
-                      className="text-lime-400 font-semibold hover:underline tabular-nums"
-                    >
-                      {CONTACT_INFO.phone1}
-                    </a>{' '}
-                    for retail tubs, custom colour mixing, and contractor supply.
-                  </p>
-                  <a
-                    href={CONTACT_INFO.whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-lime-400 hover:text-lime-300"
-                  >
-                    <MessageCircle className="w-4 h-4" />
-                    Message on WhatsApp
-                  </a>
                 </div>
-              )}
+                <address className="not-italic text-sm text-stone-300 leading-relaxed space-y-0.5">
+                  {CONTACT_INFO.branchOfficeLines.map((line) => (
+                    <p key={line}>{line}</p>
+                  ))}
+                </address>
+                <div className="pt-3 border-t border-stone-800 space-y-1.5">
+                  <p className="text-xs font-bold uppercase tracking-wider text-stone-400">
+                    Telephone
+                  </p>
+                  <div className="flex flex-col gap-1 text-sm font-semibold text-stone-100 tabular-nums">
+                    {CONTACT_INFO.branchOfficePhones.map((num) => (
+                      <a
+                        key={num}
+                        href={`tel:${num.replace(/\s+/g, '')}`}
+                        className="inline-flex items-center gap-2 hover:text-lime-400 transition-colors"
+                      >
+                        <Phone className="w-3.5 h-3.5 text-lime-400" />
+                        {num}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+                <a
+                  href={CONTACT_INFO.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-lime-400 hover:text-lime-300 pt-1"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  Message on WhatsApp
+                </a>
+              </div>
             </div>
           </div>
         </div>
