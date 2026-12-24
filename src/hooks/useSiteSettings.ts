@@ -78,7 +78,7 @@ export function isDefaultOrEmpty(url: string | undefined | null): boolean {
   return !url || url.trim() === '';
 }
 
-const CACHE_KEY = `site_settings_cache_v3_${siteId}`;
+const CACHE_KEY = `site_settings_cache_v4_${siteId}`;
 
 export function useSiteSettings() {
   const [settings, setSettings] = useState<SiteSettings>(() => {

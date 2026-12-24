@@ -206,13 +206,13 @@ export default function Home() {
             transition={{ duration: 0.45 }}
             className="grid grid-cols-1 lg:grid-cols-2 gap-14 items-center"
           >
-            <div className="relative max-w-md mx-auto lg:mx-0 w-full">
+            <div className="relative max-w-lg mx-auto lg:mx-0 w-full">
               <div className="absolute inset-0 bg-[#E6DFD2] rounded-3xl rotate-3" />
               <img
                 src={settings.ceoPhotoUrl}
                 alt={`${FOUNDER_NAME} - Founder of YALOGS PAINTS`}
                 referrerPolicy="no-referrer"
-                className="relative z-10 w-full aspect-[4/5] object-cover rounded-3xl shadow-xl"
+                className="relative z-10 w-full aspect-square object-cover object-top rounded-3xl shadow-xl"
               />
               <div className="relative sm:absolute z-20 mt-4 sm:mt-0 sm:-bottom-6 sm:-right-6 bg-white rounded-2xl p-5 shadow-xl border border-stone-100 max-w-xs">
                 <div className="flex items-center gap-2 mb-1.5">

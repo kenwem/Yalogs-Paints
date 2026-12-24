@@ -50,7 +50,8 @@ export const CONTACT_INFO = {
 
 export const DEFAULT_LOGO_IMAGE = "/src/assets/images/yalogs_logo_crest_1795455476291.jpg";
 export const DEFAULT_HERO_IMAGE = "/src/assets/images/yalogs_hero_interior_1795455476990.jpg";
-export const DEFAULT_CEO_IMAGE = "/src/assets/images/yalogs_founder_yemisi_1795606033182.jpg";
+export const DEFAULT_CEO_IMAGE = "/assets/aistudio/Elegant_Purple_Showroom_Portrait_c1169f05.png";
+export const DEFAULT_CEO_SECONDARY_IMAGE = "/assets/aistudio/image_c209482c.png";
 export const DEFAULT_PRODUCT_IMAGE = "/src/assets/images/yalogs_bucket_rebrand_1797840936870.jpg";
 export const DEFAULT_BANNER_IMAGE = "/src/assets/images/yalogs_local_artisan_banner_1795613021332.jpg";
 export const DEFAULT_EMULSION_IMAGE = "/src/assets/images/yalogs_emulsion_rebrand_1797840938176.jpg";

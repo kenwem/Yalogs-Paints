@@ -4,7 +4,11 @@ import { Helmet } from 'react-helmet-async';
 import { collection, onSnapshot, orderBy, query } from 'firebase/firestore';
 import { ArrowRight, BookOpen, Quote } from 'lucide-react';
 import { db, isFirebaseConfigured } from '../firebase';
-import { FOUNDER_NAME, siteId } from '../constants/siteConfig';
+import {
+  DEFAULT_CEO_SECONDARY_IMAGE,
+  FOUNDER_NAME,
+  siteId,
+} from '../constants/siteConfig';
 import { useSiteSettings } from '../hooks/useSiteSettings';
 import IconResolver from '../components/IconResolver';
 import { DEFAULT_TESTIMONIALS, type TestimonialItem } from '../data/defaultData';
@@ -76,12 +80,12 @@ export default function About() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             {/* Left 5 columns */}
             <div className="lg:col-span-5 space-y-8">
-              <div className="relative rounded-3xl overflow-hidden shadow-xl aspect-[3/4]">
+              <div className="relative rounded-3xl overflow-hidden shadow-xl aspect-[3/4] bg-black">
                 <img
-                  src={settings.ceoPhotoUrl}
+                  src={DEFAULT_CEO_SECONDARY_IMAGE}
                   alt={FOUNDER_NAME}
                   referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover object-top scale-[1.06] origin-left"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-stone-950/90 via-stone-900/20 to-transparent" />
                 <div className="absolute bottom-6 left-6 right-6 text-white">
